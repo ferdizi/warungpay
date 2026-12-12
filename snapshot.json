@@ -1,0 +1,100 @@
+{
+  "fetched_at": "2026-12-12T22:02:40+07:00",
+  "source": "CoinGecko API (simple/price, onchain/simple token_price, onchain tokens/multi) fetched during build",
+  "simple_price": {
+    "solana": {
+      "usd": 58.01,
+      "usd_24h_change": 3.5432567145935865,
+      "idr": 1067902,
+      "idr_24h_change": 3.605220729723275,
+      "last_updated_at": 1797087671
+    },
+    "usd-coin": {
+      "usd": 0.999856,
+      "usd_24h_change": 0.011860548325650835,
+      "idr": 18404.8,
+      "idr_24h_change": 0.07171124876523469,
+      "last_updated_at": 1797087671
+    },
+    "bonk": {
+      "usd": 1.9e-06,
+      "usd_24h_change": 4.244866022312595,
+      "idr": 0.03493498,
+      "idr_24h_change": 4.30724990572862,
+      "last_updated_at": 1797087671
+    },
+    "jupiter-exchange-solana": {
+      "usd": 0.193518,
+      "usd_24h_change": 3.884756097074061,
+      "idr": 3562.16,
+      "idr_24h_change": 3.9469244777373023,
+      "last_updated_at": 1797087671
+    },
+    "pyth-network": {
+      "usd": 0.04127503,
+      "usd_24h_change": 2.630221727712527,
+      "idr": 759.77,
+      "idr_24h_change": 2.6916393498125255,
+      "last_updated_at": 1797087671
+    }
+  },
+  "token_prices_usd": {
+    "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": 1.8945824148964374e-06,
+    "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": 0.998505500567173,
+    "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3": 0.041407634771761674,
+    "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN": 0.19407218662269815,
+    "So11111111111111111111111111111111111111112": 58.01617924766123
+  },
+  "tokens": {
+    "So11111111111111111111111111111111111111112": {
+      "name": "Wrapped SOL",
+      "symbol": "SOL",
+      "decimals": 9,
+      "coingecko_coin_id": "wrapped-solana",
+      "price_usd": 58.0161792477,
+      "total_reserve_in_usd": 15665668189.021374,
+      "volume_usd_h24": 1925346998.64423,
+      "market_cap_usd": 814112617.058305
+    },
+    "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": {
+      "name": "USD Coin",
+      "symbol": "USDC",
+      "decimals": 6,
+      "coingecko_coin_id": "usd-coin",
+      "price_usd": 0.9985055006,
+      "total_reserve_in_usd": 297602778.427498,
+      "volume_usd_h24": 381244517.346176,
+      "market_cap_usd": 69640717455.2939
+    },
+    "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": {
+      "name": "Bonk",
+      "symbol": "Bonk",
+      "decimals": 5,
+      "coingecko_coin_id": "bonk",
+      "price_usd": 1.894582415e-06,
+      "total_reserve_in_usd": 1261059.667157772,
+      "volume_usd_h24": 235063.594421376,
+      "market_cap_usd": 166712365.68576
+    },
+    "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN": {
+      "name": "Jupiter",
+      "symbol": "JUP",
+      "decimals": 6,
+      "coingecko_coin_id": "jupiter-exchange-solana",
+      "price_usd": 0.1940721866,
+      "total_reserve_in_usd": 3111418.71394946,
+      "volume_usd_h24": 2773796.73403995,
+      "market_cap_usd": 644197239.700132
+    },
+    "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3": {
+      "name": "Pyth Network",
+      "symbol": "PYTH",
+      "decimals": 6,
+      "coingecko_coin_id": "pyth-network",
+      "price_usd": 0.04140763477,
+      "total_reserve_in_usd": 616107.4985105145,
+      "volume_usd_h24": 380763.568760399,
+      "market_cap_usd": 326083373.238482
+    }
+  }
+}

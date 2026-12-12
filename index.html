@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WarungPay — Harga rupiah, bayar pakai token, terima USDC</title>
+<meta name="description" content="Solana Pay checkout for Indonesian merchants: price in rupiah, customers pay with a Solana token they hold, the shop receives USDC. Live rates and liquidity checks by CoinGecko.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23b3541e'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%23fff7ec' font-family='Georgia,serif' font-weight='bold'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">W</div>
+    <div>
+      <div class="brand-name">WarungPay</div>
+      <div class="brand-tag">Harga rupiah · bayar pakai token · terima USDC</div>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <span id="data-mode" class="mode-pill" title="Where the prices on this page come from">Loading prices…</span>
+    <button id="settings-btn" class="btn btn-ghost" type="button">Settings</button>
+  </div>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<main class="layout">
+  <!-- Step 1: merchant -->
+  <section class="card" aria-labelledby="step1-title">
+    <h2 id="step1-title"><span class="step">1</span> The shop sets the price</h2>
+    <label class="field">
+      <span>Shop name</span>
+      <input id="shop-name" type="text" value="Warung Kopi Senja" maxlength="40" autocomplete="off">
+    </label>
+    <label class="field">
+      <span>What is being sold?</span>
+      <input id="item-name" type="text" value="Kopi susu gula aren" maxlength="60" autocomplete="off">
+    </label>
+    <label class="field">
+      <span>Price in rupiah (IDR)</span>
+      <div class="price-input">
+        <span class="rp">Rp</span>
+        <input id="price-idr" type="text" inputmode="numeric" value="25.000" autocomplete="off">
+      </div>
+      <small class="hint" id="price-hint"></small>
+    </label>
+    <div class="quick-prices" role="group" aria-label="Quick prices">
+      <button type="button" data-price="10000">Rp10.000</button>
+      <button type="button" data-price="25000">Rp25.000</button>
+      <button type="button" data-price="50000">Rp50.000</button>
+      <button type="button" data-price="100000">Rp100.000</button>
+      <button type="button" data-price="250000">Rp250.000</button>
+    </div>
+    <label class="field">
+      <span>Shop wallet address (receives the USDC)</span>
+      <input id="recipient" type="text" spellcheck="false" autocomplete="off"
+             placeholder="Paste a Solana wallet address">
+      <small class="hint" id="recipient-hint">Use your own wallet. The demo address is only a placeholder.</small>
+    </label>
+  </section>
+
+  <!-- Step 2: customer token -->
+  <section class="card" aria-labelledby="step2-title">
+    <h2 id="step2-title"><span class="step">2</span> Customer pays with…</h2>
+    <p class="lede">Pick a token the customer already holds. We check the live rate
+      and whether there is enough liquidity to swap it into USDC without a bad price.</p>
+    <div id="token-list" class="token-list" role="radiogroup" aria-label="Pay with token"></div>
+    <label class="field">
+      <span>…or paste any Solana token mint</span>
+      <div class="mint-row">
+        <input id="custom-mint" type="text" spellcheck="false" autocomplete="off"
+               placeholder="Token mint address">
+        <button id="custom-mint-btn" class="btn" type="button">Check token</button>
+      </div>
+      <small class="hint" id="custom-mint-hint"></small>
+    </label>
+    <div id="quote" class="quote" aria-live="polite"></div>
+  </section>
+
+  <!-- Step 3: pay -->
+  <section class="card card-pay" aria-labelledby="step3-title">
+    <h2 id="step3-title"><span class="step">3</span> Scan &amp; pay</h2>
+    <div id="pay-body"></div>
+  </section>
+</main>
+
+<section class="how card">
+  <h2>How settlement works, in plain words</h2>
+  <ol>
+    <li>The shop prices in <strong>rupiah</strong>, like always. WarungPay converts that price to
+      <strong>USDC</strong> at the live CoinGecko rate and builds a standard
+      <a href="https://docs.solanapay.com" target="_blank" rel="noopener">Solana Pay</a> request for that USDC amount.</li>
+    <li>The customer scans the QR with a Solana wallet (Phantom, Solflare, Backpack…). If they pay
+      with a token other than USDC, <strong>the swap into USDC happens inside the customer's own
+      wallet</strong> before sending — WarungPay never holds funds and never executes a swap itself.</li>
+    <li>The shop receives <strong>USDC</strong> — a dollar stablecoin — so the rupiah price is not
+      exposed to token price swings after payment. Each request carries a unique
+      <em>reference</em> key so the shop can match the on-chain payment to this order.</li>
+  </ol>
+  <p class="fineprint">Rates move. The quote on this page is an estimate at the moment it was
+    fetched; the wallet shows the final swap rate before the customer confirms. Always check the
+    amount in the wallet before approving.</p>
+</section>
+
+<footer>
+  <span>Price &amp; liquidity data by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a></span>
+  <span class="dot">·</span>
+  <span>Payments via <a href="https://docs.solanapay.com" target="_blank" rel="noopener">Solana Pay</a></span>
+  <span class="dot">·</span>
+  <span id="footer-mode"></span>
+</footer>
+
+<!-- Settings dialog -->
+<div id="settings" class="dialog-backdrop" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <h2 id="settings-title">Price data settings</h2>
+    <p>WarungPay needs CoinGecko data for live rates. Two ways to connect:</p>
+    <h3>Option A — shared proxy (recommended for demos)</h3>
+    <label class="field">
+      <span>Proxy base URL</span>
+      <input id="proxy-input" type="url" placeholder="https://your-proxy.example" autocomplete="off">
+      <small class="hint">The app calls <code>{proxy}/cg/…</code>. The API key stays on the proxy server, never in the browser.</small>
+    </label>
+    <h3>Option B — your own CoinGecko key</h3>
+    <label class="field">
+      <span>CoinGecko API key</span>
+      <input id="key-input" type="password" placeholder="Paste your own key" autocomplete="off">
+      <small class="hint">Stored only in this browser's localStorage and sent only to CoinGecko. Never commit or share it.</small>
+    </label>
+    <label class="field">
+      <span>Key type</span>
+      <select id="key-type">
+        <option value="pro">Pro / Analyst (pro-api.coingecko.com)</option>
+        <option value="demo">Demo (api.coingecko.com)</option>
+      </select>
+    </label>
+    <p class="fineprint">With neither configured, WarungPay shows a clearly labelled snapshot of
+      real CoinGecko data captured at build time, so the page is never blank — but quotes are not live.</p>
+    <div class="dialog-actions">
+      <button id="settings-clear" class="btn btn-ghost" type="button">Clear saved settings</button>
+      <button id="settings-close" class="btn btn-ghost" type="button">Close</button>
+      <button id="settings-save" class="btn btn-primary" type="button">Save &amp; reload prices</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/qrcode.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
