@@ -11,5 +11,5 @@
  * or in Settings. Never put a CoinGecko API key in this file.
  */
 window.WARUNGPAY_CONFIG = {
-  PROXY_BASE: '',
+  PROXY_BASE: 'https://long-tail-coingecko-proxy.vercel.app',
 };
