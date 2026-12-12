@@ -13,7 +13,7 @@ to token swings after payment.
 
 Built for the **Superteam × CoinGecko Long Tail Hackathon** (Consumer Apps track).
 
-**Live demo:** <!-- DEMO_LINK -->_link to be filled in after GitHub Pages deploy_<!-- /DEMO_LINK -->
+**Live demo:** https://ferdizi.github.io/warungpay/
 
 ![WarungPay checkout on desktop](docs/screenshots/01-checkout-desktop.png)
 
